@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="so" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuuqFuran — Suuq Cusub & Celis ($ USD)</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --vip: #d97706;
+      --green: #15803d;
+      --used: #b45309;
+      --dark: #111827;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 72px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-usd {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: var(--accent-dark);
+      border: 1px solid #a7f3d0;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f9fafb;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 5px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .lang-btn.active { background: var(--accent); color: #fff; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { background: #f3f4f6; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-admin {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      border-color: #16a34a;
+    }
+    .btn-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+
+    /* Main container */
+    main { max-width: 1120px; margin: 14px auto; padding: 0 14px; }
+
+    /* Nav tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .badge-count {
+      background: rgba(0,0,0,0.12);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+    }
+
+    /* Search & Filter bar */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .search-input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      font-size: 0.9rem;
+    }
+    .filter-drawer {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+    .filter-drawer.open { display: grid; }
+    label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    select, input[type="text"], input[type="number"], input[type="password"], textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.86rem;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card.vip-card { border: 1.5px solid var(--vip); }
+    .thumb-wrap {
+      position: relative;
+      height: 145px;
+      background: #e5e7eb;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .tag {
+      position: absolute;
+      top: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .tag-cond-new { left: 8px; background: #dcfce7; color: var(--green); }
+    .tag-cond-used { left: 8px; background: #fef3c7; color: var(--used); }
+    .tag-vip { right: 8px; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .card-body { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+    .title { font-weight: 700; font-size: 0.92rem; }
+    .price { font-weight: 800; color: var(--accent-dark); font-size: 1rem; }
+    .meta { font-size: 0.76rem; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+    .verified-badge { color: #1d4ed8; font-weight: 700; }
+
+    /* Panel */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .stat-num { font-size: 1.15rem; font-weight: 800; color: var(--accent-dark); }
+    .stat-lbl { font-size: 0.75rem; color: var(--muted); }
+
+    /* List items */
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    .row-flex { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border-radius: 14px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .full { grid-column: 1 / -1; }
+
+    /* Bottom bar for mobile */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 7px 6px;
+      z-index: 25;
+    }
+    .bottom-bar button {
+      border: 0;
+      background: transparent;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .bottom-bar button.active { color: var(--accent); }
+    @media (min-width: 768px) {
+      .bottom-bar { display: none; }
+      body { padding-bottom: 24px; }
+    }
+    @media (max-width: 520px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      header, .tabs, .search-row, .filter-drawer, .bottom-bar, .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand-wrap">
+        <div class="logo">🛍️ <span data-i18n="brand">SuuqFuran</span></div>
+        <span class="pill-usd">$ USD</span>
+      </div>
+      <div class="controls">
+        <div class="lang-switch" aria-label="Language">
+          <button class="lang-btn active" data-lang="so" onclick="setLang('so')">SO</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">AR</button>
+        </div>
+        <button class="btn btn-primary" onclick="openPostModal()">+ <span data-i18n="postItem">Soo Geli</span></button>
+        <button class="btn btn-admin" onclick="openAdminGate()">🔒 <span data-i18n="admin">Maamulka</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab active" id="tab-market" onclick="switchTab('market')">
+        <span data-i18n="market">Suuqa</span> <span class="badge-count" id="count-market">0</span>
+      </button>
+      <button class="tab" id="tab-saved" onclick="switchTab('saved')">
+        <span data-i18n="saved">Xulashada</span> <span class="badge-count" id="count-saved">0</span>
+      </button>
+      <button class="tab" id="tab-mine" onclick="switchTab('mine')">
+        <span data-i18n="myItems">Alaabtayda</span> <span class="badge-count" id="count-mine">0</span>
+      </button>
+      <button class="tab" id="tab-orders" onclick="switchTab('orders')">
+        <span data-i18n="orders">Dalabyada</span> <span class="badge-count" id="count-orders">0</span>
+      </button>
+      <button class="tab" id="tab-admin" onclick="openAdminGate()">
+        <span data-i18n="admin">Maamulka</span>
+      </button>
+    </div>
+
+    <!-- MARKET VIEW -->
+    <section id="view-market">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="text" placeholder="Raadi alaab, dukaan, ama magac..." oninput="renderMarket()" />
+        <button class="btn" onclick="toggleFilter()">⚙️ <span data-i18n="filter">Shaandhee</span></button>
+      </div>
+
+      <div class="filter-drawer" id="filterDrawer">
+        <div>
+          <label data-i18n="category">Qaybta</label>
+          <select id="filterCat" onchange="renderMarket()">
+            <option value="all" data-i18n="all">Dhammaan</option>
+            <option value="phones" data-i18n="cat_phones">Mobilada</option>
+            <option value="vehicles" data-i18n="cat_vehicles">Gawaarida & Mootooyinka</option>
+            <option value="spareparts" data-i18n="cat_spareparts">Spare Parts Mootooyinka</option>
+            <option value="clothing" data-i18n="cat_clothing">Dharka</option>
+            <option value="foods" data-i18n="cat_foods">Cuntooyinka Dukaamada (Aan karsaneyn)</option>
+            <option value="home_office" data-i18n="cat_home_office">Alaabta Guryaha & Xafiisyada</option>
+            <option value="restaurant" data-i18n="cat_restaurant">Alaabta Maqaayadaha</option>
+            <option value="construction" data-i18n="cat_construction">Alaabta Construction-ka</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="condition">Xaaladda</label>
+          <select id="filterCond" onchange="renderMarket()">
+            <option value="all" data-i18n="all">Dhammaan</option>
+            <option value="new" data-i18n="condNew">Cusub</option>
+            <option value="used" data-i18n="condUsed">Celis</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="city">Magaalada</label>
+          <select id="filterCity" onchange="renderMarket()">
+            <option value="all" data-i18n="all">Dhammaan</option>
+            <option value="Muqdisho">Muqdisho</option>
+            <option value="Hargeysa">Hargeysa</option>
+            <option value="Jigjiga">Jigjiga</option>
+            <option value="Garoowe">Garoowe</option>
+            <option value="Boosaaso">Boosaaso</option>
+            <option value="Kismaayo">Kismaayo</option>
+            <option value="Baydhabo">Baydhabo</option>
+            <option value="Burco">Burco</option>
+            <option value="Addis Ababa">Addis Ababa</option>
+            <option value="Nairobi">Nairobi</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="sort">Kala Sarraynta</label>
+          <select id="filterSort" onchange="renderMarket()">
+            <option value="vip_newest" data-i18n="sortVip">VIP & Cusub</option>
+            <option value="price_asc" data-i18n="sortLow">Qiime: Ugu Jaban</option>
+            <option value="price_desc" data-i18n="sortHigh">Qiime: Ugu Qaalisan</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="storeType">Dukaamada</label>
+          <select id="filterStore" onchange="renderMarket()">
+            <option value="all" data-i18n="all">Dhammaan</option>
+            <option value="verified" data-i18n="verifiedOnly">Dukaamo La Xaqiijiyay (✓)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" id="marketGrid"></div>
+    </section>
+
+    <!-- SAVED VIEW -->
+    <section id="view-saved" style="display:none;">
+      <div class="panel">
+        <div class="panel-header">
+          <h3 data-i18n="saved">Xulashada</h3>
+        </div>
+        <div class="grid" id="savedGrid"></div>
+      </div>
+    </section>
+
+    <!-- MY ITEMS & SHARED STORE VIEW -->
+    <section id="view-mine" style="display:none;">
+      <div class="panel">
+        <div class="panel-header">
+          <h3 data-i18n="myItems">Alaabtayda</h3>
+          <button class="btn btn-primary" onclick="openPostModal()">+ <span data-i18n="postItem">Soo Geli</span></button>
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div>
+            <label data-i18n="myStoreName">Magaca Dukaankaaga</label>
+            <input id="myStoreInput" type="text" placeholder="Tusaale: Jeyjey Electronics" onchange="updateMyStore(this.value)" />
+          </div>
+          <div>
+            <label data-i18n="sharedMembers">Xubnaha Wadaaga Dukaanka</label>
+            <input id="myMembersInput" type="text" placeholder="Tusaale: +252..., +251..." onchange="updateMyMembers(this.value)" />
+          </div>
+        </div>
+        <div id="mineList"></div>
+      </div>
+    </section>
+
+    <!-- ORDERS VIEW -->
+    <section id="view-orders" style="display:none;">
+      <div class="panel">
+        <div class="panel-header">
+          <h3 data-i18n="orders">Dalabyada</h3>
+          <div class="row-flex no-print">
+            <select id="orderStatusFilter" onchange="renderOrders()" style="width:auto;">
+              <option value="all" data-i18n="all">Dhammaan</option>
+              <option value="new" data-i18n="st_new">Cusub</option>
+              <option value="confirmed" data-i18n="st_confirmed">La Xaqiijiyay</option>
+              <option value="done" data-i18n="st_done">La Dhammeeyay</option>
+            </select>
+            <button class="btn" onclick="exportOrdersCSV()">⬇ CSV</button>
+            <button class="btn" onclick="window.print()">🖨️ PDF / Print</button>
+          </div>
+        </div>
+        <div id="ordersAlertBox" style="margin-bottom:10px;"></div>
+        <div id="ordersList"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="view-admin" style="display:none;">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3 data-i18n="admin">Maamulka</h3>
+            <p style="font-size:0.84rem;color:var(--muted);">
+              <strong data-i18n="adminNameLbl">Maamulaha</strong>: Mohamed abdirezak mohamed (jeyjey) |
+              <strong data-i18n="adminWaLbl">WhatsApp</strong>: +252772422209
+            </p>
+          </div>
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/252772422209?text=Salaan%20Mohamed%20abdirezak%20mohamed%20(jeyjey)%2C%20waxaan%20ka%20soo%20xiriiray%20SuuqFuran.">
+            💬 WhatsApp Maamulka
+          </a>
+        </div>
+
+        <div class="stats" id="adminStats"></div>
+
+        <div class="panel" style="background:#f9fafb;">
+          <h4 style="margin-bottom:8px;" data-i18n="commCalc">Xisaabiyaha Komishanka ($ USD)</h4>
+          <div class="form-grid">
+            <div>
+              <label data-i18n="commRate">Boqolkiiba Komishanka (%)</label>
+              <input id="commRateInput" type="number" min="0" max="100" step="0.5" value="5" oninput="renderAdmin()" />
+            </div>
+            <div id="commOutput" style="display:flex;align-items:center;font-weight:700;color:var(--accent-dark);"></div>
+          </div>
+        </div>
+
+        <h4 style="margin-bottom:8px;" data-i18n="manageItems">Maareynta Alaabta & Dukaamada</h4>
+        <div id="adminItemsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile bottom navigation -->
+  <nav class="bottom-bar">
+    <button class="active" id="bnav-market" onclick="switchTab('market')" data-i18n="market">Suuqa</button>
+    <button id="bnav-saved" onclick="switchTab('saved')" data-i18n="saved">Xulashada</button>
+    <button id="bnav-mine" onclick="switchTab('mine')" data-i18n="myItems">Alaabtayda</button>
+    <button id="bnav-orders" onclick="switchTab('orders')" data-i18n="orders">Dalabyada</button>
+    <button id="bnav-admin" onclick="openAdminGate()" data-i18n="admin">Maamulka</button>
+  </nav>
+
+  <!-- PIN MODAL -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal" style="max-width:360px;">
+      <div class="panel-header">
+        <h3 data-i18n="enterPin">Geli PIN-ka Maamulka</h3>
+        <button class="btn" onclick="closeModal('pinModal')">✕</button>
+      </div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">PIN: <strong>1234</strong></p>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="1234" style="margin-bottom:10px;" />
+      <button class="btn btn-admin" style="width:100%;justify-content:center;" onclick="verifyPin()" data-i18n="unlock">Gal</button>
+    </div>
+  </div>
+
+  <!-- POST ITEM MODAL -->
+  <div class="modal-backdrop" id="postModal">
+    <div class="modal">
+      <div class="panel-header">
+        <h3 data-i18n="postItem">Soo Geli Alaab</h3>
+        <button class="btn" onclick="closeModal('postModal')">✕</button>
+      </div>
+      <form onsubmit="submitItem(event)">
+        <div class="form-grid">
+          <div class="full">
+            <label data-i18n="itemTitle">Magaca Alaabta</label>
+            <input id="pTitle" type="text" required placeholder="Tusaale: iPhone 15 Pro / Toyota Hilux" />
+          </div>
+          <div>
+            <label data-i18n="priceUsd">Qiimaha ($ USD)</label>
+            <input id="pPrice" type="number" min="1" step="0.01" required placeholder="120" />
+          </div>
+          <div>
+            <label data-i18n="condition">Xaaladda</label>
+            <select id="pCond">
+              <option value="new" data-i18n="condNew">Cusub</option>
+              <option value="used" data-i18n="condUsed">Celis</option>
+            </select>
+          </div>
+          <div>
+            <label data-i18n="category">Qaybta</label>
+            <select id="pCat">
+              <option value="phones" data-i18n="cat_phones">Mobilada</option>
+              <option value="vehicles" data-i18n="cat_vehicles">Gawaarida & Mootooyinka</option>
+              <option value="spareparts" data-i18n="cat_spareparts">Spare Parts Mootooyinka</option>
+              <option value="clothing" data-i18n="cat_clothing">Dharka</option>
+              <option value="foods" data-i18n="cat_foods">Cuntooyinka Dukaamada (Aan karsaneyn)</option>
+              <option value="home_office" data-i18n="cat_home_office">Alaabta Guryaha & Xafiisyada</option>
+              <option value="restaurant" data-i18n="cat_restaurant">Alaabta Maqaayadaha</option>
+              <option value="construction" data-i18n="cat_construction">Alaabta Construction-ka</option>
+            </select>
+          </div>
+          <div>
+            <label data-i18n="city">Magaalada</label>
+            <select id="pCity">
+              <option value="Muqdisho">Muqdisho</option>
+              <option value="Hargeysa">Hargeysa</option>
+              <option value="Jigjiga">Jigjiga</option>
+              <option value="Garoowe">Garoowe</option>
+              <option value="Boosaaso">Boosaaso</option>
+              <option value="Kismaayo">Kismaayo</option>
+              <option value="Baydhabo">Baydhabo</option>
+              <option value="Burco">Burco</option>
+              <option value="Addis Ababa">Addis Ababa</option>
+              <option value="Nairobi">Nairobi</option>
+            </select>
+          </div>
+          <div>
+            <label data-i18n="storeName">Magaca Dukaanka / Iibiyaha</label>
+            <input id="pStore" type="text" required placeholder="Dukaan Furfuran" />
+          </div>
+          <div>
+            <label data-i18n="waNumber">Lambarka WhatsApp-ka</label>
+            <input id="pWa" type="text" required placeholder="+252..." />
+          </div>
+          <div class="full">
+            <label data-i18n="imageUrl">Link Sawir (URL - ikhtiyaari)</label>
+            <input id="pImg" type="text" placeholder="https://..." />
+          </div>
+          <div class="full">
+            <label data-i18n="desc">Faahfaahin</label>
+            <textarea id="pDesc" rows="2" placeholder="Faahfaahin kooban..."></textarea>
+          </div>
+          <div class="full">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input id="pVip" type="checkbox" style="width:auto;" />
+              <span data-i18n="vipReq">Codso Xayeysiis VIP ($2 USD)</span>
+            </label>
+          </div>
+          <div class="full">
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" type="submit" data-i18n="publishItem">Daabac Alaabta</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DETAIL, ORDER, QUICK REPLY & REVIEWS MODAL -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal" id="detailBody"></div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = '1234';
+    const ADMIN_NAME = 'Mohamed abdirezak mohamed (jeyjey)';
+    const ADMIN_WA = '252772422209';
+
+    const I18N = {
+      so: {
+        brand: 'SuuqFuran', postItem: 'Soo Geli', admin: 'Maamulka', market: 'Suuqa',
+        saved: 'Xulashada', myItems: 'Alaabtayda', orders: 'Dalabyada', filter: 'Shaandhee',
+        category: 'Qaybta', condition: 'Xaaladda', city: 'Magaalada', sort: 'Kala Sarraynta',
+        storeType: 'Dukaamada', all: 'Dhammaan', condNew: 'Cusub', condUsed: 'Celis',
+        sortVip: 'VIP & Cusub', sortLow: 'Qiime: Ugu Jaban', sortHigh: 'Qiime: Ugu Qaalisan',
+        verifiedOnly: 'Dukaamo La Xaqiijiyay (✓)',
+        cat_phones: 'Mobilada', cat_vehicles: 'Gawaarida & Mootooyinka',
+        cat_spareparts: 'Spare Parts Mootooyinka', cat_clothing: 'Dharka',
+        cat_foods: 'Cuntooyinka Dukaamada (Aan karsaneyn)',
+        cat_home_office: 'Alaabta Guryaha & Xafiisyada',
+        cat_restaurant: 'Alaabta Maqaayadaha', cat_construction: 'Alaabta Construction-ka',
+        myStoreName: 'Magaca Dukaankaaga', sharedMembers: 'Xubnaha Wadaaga Dukaanka',
+        adminNameLbl: 'Maamulaha', adminWaLbl: 'WhatsApp', commCalc: 'Xisaabiyaha Komishanka ($ USD)',
+        commRate: 'Boqolkiiba Komishanka (%)', manageItems: 'Maareynta Alaabta & Dukaamada',
+        enterPin: 'Geli PIN-ka Maamulka', unlock: 'Gal', itemTitle: 'Magaca Alaabta',
+        priceUsd: 'Qiimaha ($ USD)', storeName: 'Magaca Dukaanka / Iibiyaha',
+        waNumber: 'Lambarka WhatsApp-ka', imageUrl: 'Link Sawir (URL)', desc: 'Faahfaahin',
+        vipReq: 'Codso Xayeysiis VIP ($2 USD)', publishItem: 'Daabac Alaabta',
+        st_new: 'Cusub', st_confirmed: 'La Xaqiijiyay', st_done: 'La Dhammeeyay',
+        sendOrder: 'Dir Dalab Gudaha App-ka', quickReply: 'Jawaabaha Degdegga ah (WhatsApp)',
+        reviews: 'Faallooyinka & Qiimeynta', saveBtn: 'Keydi', savedBtn: 'La Keydiyay',
+        shareWa: 'La Wadaag WhatsApp', deleteBtn: 'Tirtir', verifyBtn: 'Xaqiiji Dukaan ✓', vipBtn: 'VIP'
+      },
+      en: {
+        brand: 'SuuqFuran', postItem: 'Post Item', admin: 'Admin', market: 'Market',
+        saved: 'Saved', myItems: 'My Items', orders: 'Orders', filter: 'Filter',
+        category: 'Category', condition: 'Condition', city: 'City', sort: 'Sort By',
+        storeType: 'Stores', all: 'All', condNew: 'New', condUsed: 'Used',
+        sortVip: 'VIP & Newest', sortLow: 'Price: Low to High', sortHigh: 'Price: High to Low',
+        verifiedOnly: 'Verified Stores Only (✓)',
+        cat_phones: 'Phones', cat_vehicles: 'Vehicles & Motorcycles',
+        cat_spareparts: 'Motorcycle Spare Parts', cat_clothing: 'Clothing',
+        cat_foods: 'Packaged Store Foods (Uncooked)',
+        cat_home_office: 'Home & Office Furniture',
+        cat_restaurant: 'Restaurant Equipment', cat_construction: 'Construction Materials',
+        myStoreName: 'Your Store Name', sharedMembers: 'Shared Store Members',
+        adminNameLbl: 'Admin', adminWaLbl: 'WhatsApp', commCalc: 'Commission Calculator ($ USD)',
+        commRate: 'Commission Rate (%)', manageItems: 'Manage Items & Stores',
+        enterPin: 'Enter Admin PIN', unlock: 'Unlock', itemTitle: 'Item Title',
+        priceUsd: 'Price ($ USD)', storeName: 'Store / Seller Name',
+        waNumber: 'WhatsApp Number', imageUrl: 'Image URL', desc: 'Description',
+        vipReq: 'Request VIP Listing ($2 USD)', publishItem: 'Publish Item',
+        st_new: 'New', st_confirmed: 'Confirmed', st_done: 'Completed',
+        sendOrder: 'Send In-App Order', quickReply: 'Quick Replies (WhatsApp)',
+        reviews: 'Ratings & Reviews', saveBtn: 'Save', savedBtn: 'Saved',
+        shareWa: 'Share WhatsApp', deleteBtn: 'Delete', verifyBtn: 'Verify Store ✓', vipBtn: 'VIP'
+      },
+      ar: {
+        brand: 'سوق فوران', postItem: 'أضف منتجاً', admin: 'الإدارة', market: 'السوق',
+        saved: 'المحفوظات', myItems: 'منتجاتي', orders: 'الطلبات', filter: 'تصفية',
+        category: 'القسم', condition: 'الحالة', city: 'المدينة', sort: 'الترتيب',
+        storeType: 'المتاجر', all: 'الكل', condNew: 'جديد', condUsed: 'مستعمل',
+        sortVip: 'VIP والأحدث', sortLow: 'السعر: من الأقل', sortHigh: 'السعر: من الأعلى',
+        verifiedOnly: 'متاجر موثقة فقط (✓)',
+        cat_phones: 'الهواتف', cat_vehicles: 'السيارات والدراجات',
+        cat_spareparts: 'قطع غيار الدراجات', cat_clothing: 'الملابس',
+        cat_foods: 'مواد غذائية معلبة (غير مطبوخة)',
+        cat_home_office: 'أثاث المنازل والمكاتب',
+        cat_restaurant: 'معدات المطاعم', cat_construction: 'مواد البناء',
+        myStoreName: 'اسم متجرك', sharedMembers: 'أعضاء المتجر المشترك',
+        adminNameLbl: 'المدير', adminWaLbl: 'واتساب', commCalc: 'حاسبة العمولة ($ USD)',
+        commRate: 'نسبة العمولة (%)', manageItems: 'إدارة المنتجات والمتاجر',
+        enterPin: 'أدخل رمز PIN للإدارة', unlock: 'دخول', itemTitle: 'اسم المنتج',
+        priceUsd: 'السعر ($ USD)', storeName: 'اسم المتجر / البائع',
+        waNumber: 'رقم واتساب', imageUrl: 'رابط الصورة', desc: 'الوصف',
+        vipReq: 'طلب تمييز VIP ($2 USD)', publishItem: 'نشر المنتج',
+        st_new: 'جديد', st_confirmed: 'مؤكد', st_done: 'مكتمل',
+        sendOrder: 'إرسال طلب داخل التطبيق', quickReply: 'ردود سريعة (واتساب)',
+        reviews: 'التقييمات والمراجعات', saveBtn: 'حفظ', savedBtn: 'محفوظ',
+        shareWa: 'مشاركة واتساب', deleteBtn: 'حذف', verifyBtn: 'توثيق متجر ✓', vipBtn: 'VIP'
+      }
+    };
+
+    const SAMPLE_ITEMS = [
+      {
+        id: 'itm-1', title: 'iPhone 15 Pro Max 256GB', price: 890, cond: 'new',
+        cat: 'phones', city: 'Muqdisho', store: 'Jeyjey Mobiles', verified: true,
+        vip: true, wa: '252772422209', mine: true,
+        img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=600&q=60',
+        desc: 'Cusub, xirmo leh, dammaanad buuxa.'
+      },
+      {
+        id: 'itm-2', title: 'Toyota Land Cruiser Prado (Celis)', price: 18500, cond: 'used',
+        cat: 'vehicles', city: 'Hargeysa', store: 'Hargeysa Motors', verified: true,
+        vip: true, wa: '252634000000', mine: false,
+        img: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=600&q=60',
+        desc: 'Mashiin iyo gaarba aad u fayow, diyaar u ah safar.'
+      },
+      {
+        id: 'itm-3', title: 'Bariis Basmati & Saliid Cagaaran (Karton)', price: 48, cond: 'new',
+        cat: 'foods', city: 'Jigjiga', store: 'Wabiga Wholesale', verified: true,
+        vip: false, wa: '251910000000', mine: false,
+        img: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=60',
+        desc: 'Cunto dukaan oo aan karsaneyn, xirmo ganacsi.'
+      },
+      {
+        id: 'itm-4', title: 'Xirmada Spare Parts Mootooyinka', price: 135, cond: 'new',
+        cat: 'spareparts', city: 'Garoowe', store: 'Nugaal Auto Parts', verified: false,
+        vip: false, wa: '252907000000', mine: false,
+        img: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=60',
+        desc: 'Qalabka muhiimka ah ee mootooyinka (brake, chain, spark).'
+      },
+      {
+        id: 'itm-5', title: 'Miis & Kursi Xafiis Casri ah', price: 240, cond: 'used',
+        cat: 'home_office', city: 'Boosaaso', store: 'Bari Furnishing', verified: true,
+        vip: false, wa: '252906000000', mine: false,
+        img: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=600&q=60',
+        desc: 'Ku habboon xafiisyada iyo guryaha, xaalad wanaagsan.'
+      },
+      {
+        id: 'itm-6', title: 'Qalabka Maqaayadaha (Mixer & Fryer)', price: 620, cond: 'new',
+        cat: 'restaurant', city: 'Kismaayo', store: 'Jubba Kitchen Supply', verified: false,
+        vip: false, wa: '252615000000', mine: false,
+        img: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=60',
+        desc: 'Qalab tayo leh oo loogu talagalay maqaayadaha.'
+      },
+      {
+        id: 'itm-7', title: 'Qalabka Dhismaha (Cement & Rebar Lot)', price: 1450, cond: 'new',
+        cat: 'construction', city: 'Muqdisho', store: 'Banaadir Build', verified: true,
+        vip: false, wa: '252772422209', mine: true,
+        img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=60',
+        desc: 'Alaab construction oo la isku halayn karo.'
+      },
+      {
+        id: 'itm-8', title: 'Jaakad & Dhar Rag/Dumar (Set)', price: 55, cond: 'new',
+        cat: 'clothing', city: 'Nairobi', store: 'Eastleigh Style', verified: false,
+        vip: false, wa: '254700000000', mine: false,
+        img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=60',
+        desc: 'Dhar tayo sare leh oo cusub.'
+      }
+    ];
+
+    const STORE_KEY = 'suuqfuran_v1';
+    let state = loadState();
+    let adminUnlocked = false;
+    let currentTab = 'market';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        lang: 'so',
+        items: SAMPLE_ITEMS,
+        saved: ['itm-1'],
+        orders: [
+          {
+            id: 'ord-101', itemId: 'itm-1', itemTitle: 'iPhone 15 Pro Max 256GB',
+            price: 890, buyerName: 'Axmed Cali', buyerPhone: '+252615551122',
+            note: 'Ma la gorgortami karaa $860?', status: 'new',
+            createdAt: new Date().toISOString()
+          }
+        ],
+        reviews: {
+          'itm-1': [{ stars: 5, comment: 'Alaab sax ah oo degdeg loo helay.', date: '2026-12-01' }]
+        },
+        myStore: 'Jeyjey Mobiles',
+        myMembers: '+252772422209'
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.so[key] || key;
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      saveState();
+      renderAll();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['market', 'saved', 'mine', 'orders', 'admin'].forEach(id => {
+        const el = document.getElementById('view-' + id);
+        if (el) el.style.display = id === tab ? 'block' : 'none';
+        const tb = document.getElementById('tab-' + id);
+        if (tb) tb.classList.toggle('active', id === tab);
+        const bb = document.getElementById('bnav-' + id);
+        if (bb) bb.classList.toggle('active', id === tab);
+      });
+      renderAll();
+    }
+
+    function toggleFilter() {
+      document.getElementById('filterDrawer').classList.toggle('open');
+    }
+
+    function getAvgRating(itemId) {
+      const list = state.reviews[itemId] || [];
+      if (!list.length) return null;
+      const avg = list.reduce((s, r) => s + Number(r.stars || 0), 0) / list.length;
+      return { avg: avg.toFixed(1), count: list.length };
+    }
+
+    function itemCardHTML(item) {
+      const condClass = item.cond === 'new' ? 'tag-cond-new' : 'tag-cond-used';
+      const condLabel = item.cond === 'new' ? t('condNew') : t('condUsed');
+      const r = getAvgRating(item.id);
+      const imgSrc = item.img || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=60';
+      return `
+        <article class="card ${item.vip ? 'vip-card' : ''}" onclick="openDetail('${item.id}')">
+          <div class="thumb-wrap">
+            <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(item.title)}" loading="lazy" />
+            <span class="tag ${condClass}">${condLabel}</span>
+            ${item.vip ? `<span class="tag tag-vip">★ VIP</span>` : ''}
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="title">${escapeHtml(item.title)}</div>
+              <div class="price">$${Number(item.price).toLocaleString()}</div>
+            </div>
+            <div class="meta">
+              <span>${escapeHtml(item.city)}</span>
+              <span>${item.verified ? '<span class="verified-badge">✓ ' + escapeHtml(item.store) + '</span>' : escapeHtml(item.store)}</span>
+            </div>
+            ${r ? `<div class="meta"><span>★ ${r.avg} (${r.count})</span></div>` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMarket() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const cat = document.getElementById('filterCat').value;
+      const cond = document.getElementById('filterCond').value;
+      const city = document.getElementById('filterCity').value;
+      const sort = document.getElementById('filterSort').value;
+      const storeFilter = document.getElementById('filterStore').value;
+
+      let list = state.items.filter(it => {
+        if (cat !== 'all' && it.cat !== cat) return false;
+        if (cond !== 'all' && it.cond !== cond) return false;
+        if (city !== 'all' && it.city !== city) return false;
+        if (storeFilter === 'verified' && !it.verified) return false;
+        if (q) {
+          const hay = `${it.title} ${it.store} ${it.city} ${it.desc || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'price_asc') list.sort((a, b) => a.price - b.price);
+      else if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+      else list.sort((a, b) => (b.vip ? 1 : 0) - (a.vip ? 1 : 0));
+
+      document.getElementById('marketGrid').innerHTML = list.length
+        ? list.map(itemCardHTML).join('')
+        : `<p style="color:var(--muted);">Alaab lama helin.</p>`;
+    }
+
+    function renderSaved() {
+      const list = state.items.filter(it => state.saved.includes(it.id));
+      document.getElementById('savedGrid').innerHTML = list.length
+        ? list.map(itemCardHTML).join('')
+        : `<p style="color:var(--muted);">Weli waxba maadan keydin.</p>`;
+    }
+
+    function renderMine() {
+      document.getElementById('myStoreInput').value = state.myStore || '';
+      document.getElementById('myMembersInput').value = state.myMembers || '';
+      const mine = state.items.filter(it => it.mine);
+      document.getElementById('mineList').innerHTML = mine.length
+        ? mine.map(it => `
+          <div class="list-item row-flex">
+            <div>
+              <strong>${escapeHtml(it.title)}</strong> — <span>$${Number(it.price).toLocaleString()}</span>
+              <div style="font-size:0.78rem;color:var(--muted);">${escapeHtml(it.city)} · ${escapeHtml(it.store)}</div>
+            </div>
+            <button class="btn btn-danger" onclick="deleteItem('${it.id}')">${t('deleteBtn')}</button>
+          </div>
+        `).join('')
+        : `<p style="color:var(--muted);">Weli alaab maadan soo gelin.</p>`;
+    }
+
+    function updateMyStore(val) {
+      state.myStore = val.trim();
+      saveState();
+    }
+
+    function updateMyMembers(val) {
+      state.myMembers = val.trim();
+      saveState();
+    }
+
+    function renderOrders() {
+      const statusFilter = document.getElementById('orderStatusFilter').value;
+      const newCount = state.orders.filter(o => o.status === 'new').length;
+      document.getElementById('ordersAlertBox').innerHTML = newCount
+        ? `<div class="list-item" style="background:#fffbeb;border-color:#fcd34d;">🔔 <strong>${newCount}</strong> ${t('st_new')}</div>`
+        : '';
+
+      const list = state.orders.filter(o => statusFilter === 'all' || o.status === statusFilter);
+      document.getElementById('ordersList').innerHTML = list.length
+        ? list.map(o => {
+          const item = state.items.find(i => i.id === o.itemId);
+          const waPhone = cleanPhone(item ? item.wa : ADMIN_WA);
+          const quickMsg = encodeURIComponent(
+            `Salaan ${o.buyerName}, dalabkaaga "${o.itemTitle}" ($${o.price}) waa la helay — SuuqFuran.`
+          );
+          return `
+            <div class="list-item">
+              <div class="row-flex">
+                <div>
+                  <strong>${escapeHtml(o.itemTitle)}</strong> — <strong>$${Number(o.price).toLocaleString()}</strong>
+                  <div style="font-size:0.8rem;color:var(--muted);">
+                    ${escapeHtml(o.buyerName)} (${escapeHtml(o.buyerPhone)}) ${o.note ? '· ' + escapeHtml(o.note) : ''}
+                  </div>
+                </div>
+                <div class="row-flex">
+                  <select onchange="setOrderStatus('${o.id}', this.value)" style="width:auto;">
+                    <option value="new" ${o.status === 'new' ? 'selected' : ''}>${t('st_new')}</option>
+                    <option value="confirmed" ${o.status === 'confirmed' ? 'selected' : ''}>${t('st_confirmed')}</option>
+                    <option value="done" ${o.status === 'done' ? 'selected' : ''}>${t('st_done')}</option>
+                  </select>
+                  <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${waPhone}?text=${quickMsg}">💬 WhatsApp</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')
+        : `<p style="color:var(--muted);">Dalabyo ma jiraan.</p>`;
+    }
+
+    function setOrderStatus(id, status) {
+      const ord = state.orders.find(o => o.id === id);
+      if (ord) {
+        ord.status = status;
+        saveState();
+        renderOrders();
+        updateBadges();
+      }
+    }
+
+    function exportOrdersCSV() {
+      const rows = [['ID', 'Item', 'Price_USD', 'Buyer', 'Phone', 'Status', 'Note']];
+      state.orders.forEach(o => {
+        rows.push([o.id, o.itemTitle, o.price, o.buyerName, o.buyerPhone, o.status, o.note || '']);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'suuqfuran-orders.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openAdminGate() {
+      if (adminUnlocked) {
+        switchTab('admin');
+        return;
+      }
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinModal').classList.add('open');
+    }
+
+    function verifyPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      if (val === ADMIN_PIN) {
+        adminUnlocked = true;
+        closeModal('pinModal');
+        switchTab('admin');
+      } else {
+        alert('PIN khaldan (1234)');
+      }
+    }
+
+    function renderAdmin() {
+      if (!adminUnlocked) return;
+      const vipCount = state.items.filter(i => i.vip).length;
+      const verCount = state.items.filter(i => i.verified).length;
+      const totalVal = state.items.reduce((s, i) => s + Number(i.price || 0), 0);
+
+      document.getElementById('adminStats').innerHTML = `
+        <div class="stat-box"><div class="stat-num">${state.items.length}</div><div class="stat-lbl">${t('market')}</div></div>
+        <div class="stat-box"><div class="stat-num">${vipCount}</div><div class="stat-lbl">VIP ($2)</div></div>
+        <div class="stat-box"><div class="stat-num">${verCount}</div><div class="stat-lbl">✓ Store ($10/mo)</div></div>
+        <div class="stat-box"><div class="stat-num">$${totalVal.toLocaleString()}</div><div class="stat-lbl">Total Value</div></div>
+      `;
+
+      const rate = Math.max(0, Math.min(100, Number(document.getElementById('commRateInput').value || 0)));
+      const commUsd = (totalVal * rate) / 100;
+      document.getElementById('commOutput').textContent = `Komishan (${rate}%): $${commUsd.toFixed(2)} USD`;
+
+      document.getElementById('adminItemsList').innerHTML = state.items.map(it => `
+        <div class="list-item row-flex">
+          <div>
+            <strong>${escapeHtml(it.title)}</strong> ($${Number(it.price).toLocaleString()}) · ${escapeHtml(it.store)}
+            ${it.verified ? '<span class="verified-badge">✓</span>' : ''}
+            ${it.vip ? '<span style="color:var(--vip);font-weight:700;">★ VIP</span>' : ''}
+          </div>
+          <div class="row-flex">
+            <button class="btn btn-warn" onclick="toggleVip('${it.id}')">${t('vipBtn')}</button>
+            <button class="btn" onclick="toggleVerify('${it.id}')">${t('verifyBtn')}</button>
+            <button class="btn btn-danger" onclick="deleteItem('${it.id}')">${t('deleteBtn')}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleVip(id) {
+      const it = state.items.find(x => x.id === id);
+      if (it) { it.vip = !it.vip; saveState(); renderAll(); }
+    }
+
+    function toggleVerify(id) {
+      const it = state.items.find(x => x.id === id);
+      if (it) { it.verified = !it.verified; saveState(); renderAll(); }
+    }
+
+    function deleteItem(id) {
+      state.items = state.items.filter(x => x.id !== id);
+      state.saved = state.saved.filter(x => x !== id);
+      saveState();
+      renderAll();
+    }
+
+    function openPostModal() {
+      document.getElementById('pStore').value = state.myStore || '';
+      document.getElementById('postModal').classList.add('open');
+    }
+
+    function submitItem(e) {
+      e.preventDefault();
+      const title = document.getElementById('pTitle').value.trim();
+      const price = Number(document.getElementById('pPrice').value);
+      const cond = document.getElementById('pCond').value;
+      const cat = document.getElementById('pCat').value;
+      const city = document.getElementById('pCity').value;
+      const store = document.getElementById('pStore').value.trim();
+      const wa = cleanPhone(document.getElementById('pWa').value);
+      const img = document.getElementById('pImg').value.trim();
+      const desc = document.getElementById('pDesc').value.trim();
+      const vip = document.getElementById('pVip').checked;
+
+      if (!title || !price || !store || !wa) return;
+
+      state.items.unshift({
+        id: 'itm-' + Date.now(),
+        title, price, cond, cat, city, store,
+        verified: false, vip, wa, mine: true, img, desc
+      });
+      saveState();
+      e.target.reset();
+      closeModal('postModal');
+      renderAll();
+    }
+
+    function openDetail(id) {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      const isSaved = state.saved.includes(it.id);
+      const phone = cleanPhone(it.wa || ADMIN_WA);
+      const shareText = encodeURIComponent(`${it.title} — $${it.price} (${it.city}) | SuuqFuran`);
+      const waDirect = `https://wa.me/${phone}?text=${shareText}`;
+      const waShare = `https://wa.me/?text=${shareText}`;
+      const revs = state.reviews[it.id] || [];
+
+      document.getElementById('detailBody').innerHTML = `
+        <div class="panel-header">
+          <h3>${escapeHtml(it.title)}</h3>
+          <button class="btn" onclick="closeModal('detailModal')">✕</button>
+        </div>
+        <p class="price" style="margin-bottom:6px;">$${Number(it.price).toLocaleString()} USD</p>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;">
+          ${escapeHtml(it.city)} · <strong>${escapeHtml(it.store)}</strong> ${it.verified ? '<span class="verified-badge">✓</span>' : ''}
+        </p>
+        <p style="font-size:0.88rem;margin-bottom:12px;">${escapeHtml(it.desc || '')}</p>
+
+        <div class="row-flex" style="margin-bottom:14px;">
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="${waDirect}">💬 WhatsApp</a>
+          <a class="btn" target="_blank" rel="noopener" href="${waShare}">↗ ${t('shareWa')}</a>
+          <button class="btn" onclick="toggleSave('${it.id}')">${isSaved ? '★ ' + t('savedBtn') : '☆ ' + t('saveBtn')}</button>
+        </div>
+
+        <div class="panel" style="background:#f9fafb;margin-bottom:12px;">
+          <h4 style="margin-bottom:8px;">${t('quickReply')}</h4>
+          <div class="row-flex">
+            <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${encodeURIComponent('Waa la helay ' + it.title + ' ($' + it.price + '). Ma diyaar tahay?')}">✅ Diyaar Baa Loo Yahay</a>
+            <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${encodeURIComponent('Qiimaha ' + it.title + ' ($' + it.price + ') waa la wada hadli karaa.')}">🤝 Qiimo Wanaagsan</a>
+          </div>
+        </div>
+
+        <form onsubmit="submitOrder(event, '${it.id}')" class="panel" style="background:#f9fafb;margin-bottom:12px;">
+          <h4 style="margin-bottom:8px;">${t('sendOrder')}</h4>
+          <div class="form-grid">
+            <div>
+              <label>Magacaaga</label>
+              <input id="ordName" type="text" required placeholder="Magaca" />
+            </div>
+            <div>
+              <label>Taleefan / WhatsApp</label>
+              <input id="ordPhone" type="text" required placeholder="+252..." />
+            </div>
+            <div class="full">
+              <label>Fariin / Qiime</label>
+              <input id="ordNote" type="text" placeholder="Tusaale: Waxaan rabaa inaan maanta qaato" />
+            </div>
+            <div class="full">
+              <button class="btn btn-primary" style="width:100%;justify-content:center;" type="submit">${t('sendOrder')}</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="panel" style="background:#f9fafb;margin-bottom:0;">
+          <h4 style="margin-bottom:8px;">${t('reviews')} (${revs.length})</h4>
+          ${revs.map(r => `<div class="list-item" style="font-size:0.82rem;"><strong>${'★'.repeat(r.stars)}</strong> — ${escapeHtml(r.comment)}</div>`).join('')}
+          <form onsubmit="submitReview(event, '${it.id}')" style="margin-top:8px;">
+            <div class="form-grid">
+              <div>
+                <label>Xiddigaha (1-5)</label>
+                <select id="revStars">
+                  <option value="5">★★★★★ (5)</option>
+                  <option value="4">★★★★☆ (4)</option>
+                  <option value="3">★★★☆☆ (3)</option>
+                  <option value="2">★★☆☆☆ (2)</option>
+                  <option value="1">★☆☆☆☆ (1)</option>
+                </select>
+              </div>
+              <div>
+                <label>Faallo</label>
+                <input id="revComment" type="text" required placeholder="Faallo kooban..." />
+              </div>
+              <div class="full">
+                <button class="btn" type="submit">+ ${t('reviews')}</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      `;
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function toggleSave(id) {
+      if (state.saved.includes(id)) state.saved = state.saved.filter(x => x !== id);
+      else state.saved.push(id);
+      saveState();
+      updateBadges();
+      openDetail(id);
+    }
+
+    function submitOrder(e, itemId) {
+      e.preventDefault();
+      const it = state.items.find(x => x.id === itemId);
+      if (!it) return;
+      const buyerName = document.getElementById('ordName').value.trim();
+      const buyerPhone = document.getElementById('ordPhone').value.trim();
+      const note = document.getElementById('ordNote').value.trim();
+
+      state.orders.unshift({
+        id: 'ord-' + Date.now(),
+        itemId: it.id,
+        itemTitle: it.title,
+        price: it.price,
+        buyerName,
+        buyerPhone,
+        note,
+        status: 'new',
+        createdAt: new Date().toISOString()
+      });
+      saveState();
+      updateBadges();
+      const phone = cleanPhone(it.wa || ADMIN_WA);
+      const msg = encodeURIComponent(`Dalab Cusub (SuuqFuran): ${it.title} ($${it.price}) | Macmiil: ${buyerName} (${buyerPhone}) | ${note}`);
+      closeModal('detailModal');
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank', 'noopener');
+      renderOrders();
+    }
+
+    function submitReview(e, itemId) {
+      e.preventDefault();
+      const stars = Number(document.getElementById('revStars').value);
+      const comment = document.getElementById('revComment').value.trim();
+      if (!comment) return;
+      if (!state.reviews[itemId]) state.reviews[itemId] = [];
+      state.reviews[itemId].unshift({ stars, comment, date: new Date().toISOString().slice(0, 10) });
+      saveState();
+      openDetail(itemId);
+      renderMarket();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function cleanPhone(p) {
+      return String(p || '').replace(/[^\d]/g, '');
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/'/g, '&#39;');
+    }
+
+    function updateBadges() {
+      document.getElementById('count-market').textContent = state.items.length;
+      document.getElementById('count-saved').textContent = state.saved.length;
+      document.getElementById('count-mine').textContent = state.items.filter(i => i.mine).length;
+      document.getElementById('count-orders').textContent = state.orders.length;
+    }
+
+    function renderAll() {
+      updateBadges();
+      renderMarket();
+      renderSaved();
+      renderMine();
+      renderOrders();
+      renderAdmin();
+    }
+
+    setLang(state.lang || 'so');
+  </script>
+</body>
+</html>
